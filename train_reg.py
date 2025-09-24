@@ -1,6 +1,6 @@
 # %%
 from models import *
-from model_utils import * 
+from model_utils import *
 from pymatreader import read_mat
 from matplotlib import pyplot as plt 
 from datetime import datetime
@@ -19,10 +19,10 @@ import argparse
 
 # %%
 IF_DIFFERENT_OPTIMIZERS = 1
-REG_EPOCH = 600
+REG_EPOCH = 5
 LR_REG = 1e-5
 USE_ABS = 1
-MODEL_CLASS = LSTM_UNet
+MODEL_CLASS = ECGI_Denoiser
 LOSS_FN = MSELoss(reduction="mean")
 str_MODEL_CLASS = MODEL_CLASS.__name__
 parser = argparse.ArgumentParser()
@@ -34,9 +34,9 @@ args = parser.parse_args()
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 # %%
-A_HLT = read_mat(join("GeometricVariation","GeometricModels","AlreadyReordered_HLT_Original.mat"))
+A_HLT = read_mat(join("GeometricVariation","GeometricModels","AlreadyReordered_HLT__.mat"))
 A_HLT = torch.from_numpy(A_HLT['Trf_HLT_coarse']).to(device)
-A_HT = read_mat(join("GeometricVariation","GeometricModels","AlreadyReordered_HT_Original.mat"))
+A_HT = read_mat(join("GeometricVariation","GeometricModels","AlreadyReordered_HT__.mat"))
 A_HT = torch.from_numpy(A_HT['Trf_HT_coarse']).to(device)
 reordering = read_mat('newnode_order_3.mat')['node_order'].astype(int) - 1 # MATLAB Python conversion 
 

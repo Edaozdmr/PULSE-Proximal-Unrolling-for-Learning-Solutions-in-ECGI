@@ -14,7 +14,6 @@ import time
 try:
     import matlab.engine
     eng = matlab.engine.start_matlab()
-    eng.addpath('D://BayesianECGI/Utilities/Codebase/')
 except:
     print("MATLAB not imported in this machine.")
 
